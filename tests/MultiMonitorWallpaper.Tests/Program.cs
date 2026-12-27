@@ -3,8 +3,82 @@ using System.Drawing.Imaging;
 using System.IO;
 using System.Net.Http;
 using System.Text.Json;
+using System.Windows;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using MultiMonitorWallpaper.Models;
 using MultiMonitorWallpaper.Services;
+using MultiMonitorWallpaper.ViewModels;
+using MultiMonitorWallpaper.Views;
+
+if (args.Length >= 2 && args[0] == "--screenshot")
+{
+    string outPath = Path.GetFullPath(args[1]);
+    Directory.CreateDirectory(Path.GetDirectoryName(outPath)!);
+    Exception? renderEx = null;
+    var staThread = new Thread(() =>
+    {
+        try
+        {
+            var app = new System.Windows.Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+            var discovery = new MonitorDiscoveryService();
+            var wallpaper = new DesktopWallpaperService();
+            var imagePrep = new ImagePreparationService();
+            var store = new SettingsStore();
+            var startup = new StartupService();
+            var explorer = new ExplorerContextMenuService();
+            using var watcher = new DisplayWatcherService();
+            using var api = new LocalApiServerService();
+
+            var vm = new MainViewModel(discovery, wallpaper, imagePrep, store, startup, explorer, api);
+            vm.RefreshMonitors();
+            vm.UpdateCanvasLayout(740, 520);
+
+            var win = new MainWindow(vm, watcher)
+            {
+                Width = 1120,
+                Height = 720,
+                WindowStartupLocation = WindowStartupLocation.Manual,
+                Left = -20000,
+                Top = -20000,
+                ShowInTaskbar = false
+            };
+
+            win.Show();
+            win.UpdateLayout();
+            vm.UpdateCanvasLayout(740, 520);
+            win.UpdateLayout();
+
+            var target = (FrameworkElement)win.Content;
+            var rtb = new RenderTargetBitmap(1120, 720, 96, 96, PixelFormats.Pbgra32);
+            rtb.Render(target);
+
+            var encoder = new PngBitmapEncoder();
+            encoder.Frames.Add(BitmapFrame.Create(rtb));
+            using var fs = new FileStream(outPath, FileMode.Create, FileAccess.Write);
+            encoder.Save(fs);
+
+            win.AllowRealClose();
+            win.Close();
+        }
+        catch (Exception ex)
+        {
+            renderEx = ex;
+        }
+    });
+    staThread.SetApartmentState(ApartmentState.STA);
+    staThread.Start();
+    staThread.Join();
+
+    if (renderEx is not null)
+    {
+        Console.Error.WriteLine(renderEx);
+        return 1;
+    }
+
+    Console.WriteLine($"Saved screenshot: {outPath}");
+    return 0;
+}
 
 int passed = 0;
 int failed = 0;
@@ -90,7 +164,7 @@ try
         using (var src = new Bitmap(400, 200))
         using (var g = Graphics.FromImage(src))
         {
-            g.Clear(Color.CornflowerBlue);
+            g.Clear(System.Drawing.Color.CornflowerBlue);
             src.Save(srcPath, ImageFormat.Png);
         }
 
@@ -114,7 +188,7 @@ try
         using (var bmp = new Bitmap(120, 80))
         using (var g = Graphics.FromImage(bmp))
         {
-            g.Clear(Color.MediumSeaGreen);
+            g.Clear(System.Drawing.Color.MediumSeaGreen);
             bmp.Save(ms, ImageFormat.Png);
         }
 
