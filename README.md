@@ -64,7 +64,7 @@ Web ページ上の画像を右クリックして直接特定モニタの壁紙�
 │   ├── Models/                    # モニタ情報・ルール・スナップショット・設定モデル
 │   ├── Services/                  # 壁紙適用・画像キャッシュ・構成監視・ローカル HTTP API
 │   ├── ViewModels/                # MVVM ViewModel（プレビュー・適用・ロールバック）
-│   └── Views/                     # ダークテーマ UI・実配置キャンバス・D&D
+│   └── Views/                     # ライトテーマ UI・実配置キャンバス・D&D
 ├── browser-extension/             # Chrome / Edge 拡張機能 (Manifest V3)
 ├── installer/                     # Inno Setup 6 スクリプトおよびビルドスクリプト
 ├── tests/MultiMonitorWallpaper.Tests/ # コアロジック検証用テストランナー

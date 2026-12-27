@@ -6,17 +6,18 @@
         Width="1120" Height="720"
         MinWidth="900" MinHeight="600"
         WindowStartupLocation="CenterScreen"
-        Background="#11141B"
-        Foreground="#E8EDF7"
+        Background="#F3F3F3"
+        Foreground="#1A1A1A"
         FontFamily="Yu Gothic UI, Segoe UI, sans-serif">
 
     <Window.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVis"/>
 
-        <Style x:Key="DarkButton" TargetType="Button">
-            <Setter Property="Background" Value="#232938"/>
-            <Setter Property="Foreground" Value="#E8EDF7"/>
-            <Setter Property="BorderBrush" Value="#343D52"/>
+        <!-- 標準ボタン（ライトテーマ） -->
+        <Style x:Key="LightButton" TargetType="Button">
+            <Setter Property="Background" Value="#FFFFFF"/>
+            <Setter Property="Foreground" Value="#1A1A1A"/>
+            <Setter Property="BorderBrush" Value="#CCCCCC"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Padding" Value="12,7"/>
             <Setter Property="Cursor" Value="Hand"/>
@@ -27,16 +28,17 @@
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="6"
+                                CornerRadius="5"
                                 Padding="{TemplateBinding Padding}">
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="border" Property="Background" Value="#2D3548"/>
+                                <Setter TargetName="border" Property="Background" Value="#F5F5F5"/>
+                                <Setter TargetName="border" Property="BorderBrush" Value="#B0B0B0"/>
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="border" Property="Background" Value="#1E2432"/>
+                                <Setter TargetName="border" Property="Background" Value="#EBEBEB"/>
                             </Trigger>
                             <Trigger Property="IsEnabled" Value="False">
                                 <Setter Property="Opacity" Value="0.45"/>
@@ -47,9 +49,11 @@
             </Setter>
         </Style>
 
-        <Style x:Key="PrimaryButton" TargetType="Button" BasedOn="{StaticResource DarkButton}">
-            <Setter Property="Background" Value="#3B82F6"/>
-            <Setter Property="BorderBrush" Value="#60A5FA"/>
+        <!-- プライマリボタン（Windows ブルー） -->
+        <Style x:Key="PrimaryButton" TargetType="Button" BasedOn="{StaticResource LightButton}">
+            <Setter Property="Background" Value="#0067C0"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="BorderBrush" Value="#005A9E"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="Template">
                 <Setter.Value>
@@ -58,16 +62,16 @@
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="6"
+                                CornerRadius="5"
                                 Padding="{TemplateBinding Padding}">
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="border" Property="Background" Value="#2563EB"/>
+                                <Setter TargetName="border" Property="Background" Value="#1975C5"/>
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="border" Property="Background" Value="#1D4ED8"/>
+                                <Setter TargetName="border" Property="Background" Value="#00539C"/>
                             </Trigger>
                             <Trigger Property="IsEnabled" Value="False">
                                 <Setter Property="Opacity" Value="0.45"/>
@@ -78,23 +82,25 @@
             </Setter>
         </Style>
 
-        <Style x:Key="DangerOutlineButton" TargetType="Button" BasedOn="{StaticResource DarkButton}">
-            <Setter Property="Background" Value="#2A1C22"/>
-            <Setter Property="BorderBrush" Value="#E05A5A"/>
-            <Setter Property="Foreground" Value="#FCA5A5"/>
+        <!-- キャンセル・復元ボタン -->
+        <Style x:Key="CancelButton" TargetType="Button" BasedOn="{StaticResource LightButton}">
+            <Setter Property="Background" Value="#FFF5F5"/>
+            <Setter Property="BorderBrush" Value="#D97777"/>
+            <Setter Property="Foreground" Value="#B91C1C"/>
         </Style>
 
-        <Style x:Key="DarkCheckBox" TargetType="CheckBox">
-            <Setter Property="Foreground" Value="#D6DDF0"/>
+        <Style x:Key="StandardCheckBox" TargetType="CheckBox">
+            <Setter Property="Foreground" Value="#1F2937"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
             <Setter Property="Cursor" Value="Hand"/>
         </Style>
 
+        <!-- 白いセクションカード -->
         <Style x:Key="SectionCard" TargetType="Border">
-            <Setter Property="Background" Value="#181D27"/>
-            <Setter Property="BorderBrush" Value="#272F40"/>
+            <Setter Property="Background" Value="#FFFFFF"/>
+            <Setter Property="BorderBrush" Value="#DCDCDC"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="CornerRadius" Value="8"/>
             <Setter Property="Padding" Value="14"/>
         </Style>
     </Window.Resources>
@@ -106,40 +112,40 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <!-- Header Bar -->
-        <Border Grid.Row="0" Background="#161A23" BorderBrush="#252C3D" BorderThickness="0,0,0,1" Padding="18,12">
+        <!-- ヘッダーバー -->
+        <Border Grid.Row="0" Background="#FFFFFF" BorderBrush="#DCDCDC" BorderThickness="0,0,0,1" Padding="18,12">
             <DockPanel LastChildFill="False">
                 <StackPanel Orientation="Horizontal" DockPanel.Dock="Left" VerticalAlignment="Center">
-                    <TextBlock Text="MultiMonitor Wallpaper" FontSize="17" FontWeight="Bold" Foreground="#F1F5FF"/>
-                    <Border Background="#1F293D" CornerRadius="4" Padding="8,2" Margin="12,0,0,0" VerticalAlignment="Center">
-                        <TextBlock Text="画像をモニタ枠へドラッグ＆ドロップ" FontSize="11" Foreground="#93C5FD"/>
+                    <TextBlock Text="MultiMonitor Wallpaper" FontSize="17" FontWeight="SemiBold" Foreground="#1A1A1A"/>
+                    <Border Background="#EBF4FF" BorderBrush="#BFDBFE" BorderThickness="1" CornerRadius="4" Padding="8,2" Margin="12,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="画像をモニタ枠へドラッグ＆ドロップ" FontSize="11" Foreground="#005A9E"/>
                     </Border>
                 </StackPanel>
 
                 <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
                     <CheckBox Content="デスクトップにライブプレビュー"
                               IsChecked="{Binding LivePreviewEnabled}"
-                              Style="{StaticResource DarkCheckBox}"
+                              Style="{StaticResource StandardCheckBox}"
                               Margin="0,0,16,0"
                               ToolTip="ON の場合、D&amp;D や単色変更が即座に実画面に仮反映されます（キャンセルで復元可能）"/>
                     <CheckBox Content="モニタ切断/復帰時に自動維持"
                               IsChecked="{Binding AutoMaintainEnabled}"
-                              Style="{StaticResource DarkCheckBox}"
+                              Style="{StaticResource StandardCheckBox}"
                               Margin="0,0,16,0"
                               ToolTip="モニタの電源OFFや再接続、スリープ復帰時に指定モニタの壁紙を自動再適用します"/>
-                    <Button Content="再スキャン" Command="{Binding RefreshMonitorsCommand}" Style="{StaticResource DarkButton}" Padding="10,5"/>
+                    <Button Content="再スキャン" Command="{Binding RefreshMonitorsCommand}" Style="{StaticResource LightButton}" Padding="10,5"/>
                 </StackPanel>
             </DockPanel>
         </Border>
 
-        <!-- Main Body -->
+        <!-- メインコンテンツ -->
         <Grid Grid.Row="1" Margin="16">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="340"/>
             </Grid.ColumnDefinitions>
 
-            <!-- Left: Monitor Layout Canvas + Offline Rules -->
+            <!-- 左側: モニタ配置キャンバス + オフライン保存ルール -->
             <Grid Grid.Column="0" Margin="0,0,16,0">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="*"/>
@@ -153,15 +159,15 @@
                             <RowDefinition Height="*"/>
                         </Grid.RowDefinitions>
 
-                        <Border Grid.Row="0" Background="#1C222F" BorderBrush="#272F40" BorderThickness="0,0,0,1" Padding="14,9">
+                        <Border Grid.Row="0" Background="#FAFAFA" BorderBrush="#E5E5E5" BorderThickness="0,0,0,1" Padding="14,9">
                             <DockPanel>
-                                <TextBlock Text="ディスプレイ配置プレビュー" FontWeight="SemiBold" FontSize="13" Foreground="#CBD5E1"/>
+                                <TextBlock Text="ディスプレイ配置プレビュー" FontWeight="SemiBold" FontSize="13" Foreground="#1F2937"/>
                                 <TextBlock Text="クリックで選択 / Ctrl+クリックで複数選択 / ローカル画像・Web画像をドロップ"
-                                           HorizontalAlignment="Right" FontSize="11" Foreground="#7D8BA5"/>
+                                           HorizontalAlignment="Right" FontSize="11" Foreground="#6B7280"/>
                             </DockPanel>
                         </Border>
 
-                        <Grid x:Name="LayoutCanvasHost" Grid.Row="1" Background="#0E1117" SizeChanged="LayoutCanvasHost_SizeChanged">
+                        <Grid x:Name="LayoutCanvasHost" Grid.Row="1" Background="#E9EDF2" SizeChanged="LayoutCanvasHost_SizeChanged">
                             <ItemsControl ItemsSource="{Binding MonitorTiles}">
                                 <ItemsControl.ItemsPanel>
                                     <ItemsPanelTemplate>
@@ -180,7 +186,7 @@
                                     <DataTemplate DataType="{x:Type vm:MonitorTileViewModel}">
                                         <Border Width="{Binding CanvasWidth}"
                                                 Height="{Binding CanvasHeight}"
-                                                CornerRadius="8"
+                                                CornerRadius="6"
                                                 ClipToBounds="True"
                                                 AllowDrop="True"
                                                 Cursor="Hand"
@@ -192,15 +198,15 @@
                                                 Drop="MonitorTile_Drop">
                                             <Border.Style>
                                                 <Style TargetType="Border">
-                                                    <Setter Property="BorderBrush" Value="#3A445C"/>
+                                                    <Setter Property="BorderBrush" Value="#9CA3AF"/>
                                                     <Setter Property="BorderThickness" Value="2"/>
                                                     <Style.Triggers>
                                                         <DataTrigger Binding="{Binding IsSelected}" Value="True">
-                                                            <Setter Property="BorderBrush" Value="#4F8CFF"/>
+                                                            <Setter Property="BorderBrush" Value="#0067C0"/>
                                                             <Setter Property="BorderThickness" Value="3"/>
                                                         </DataTrigger>
                                                         <DataTrigger Binding="{Binding IsDragOver}" Value="True">
-                                                            <Setter Property="BorderBrush" Value="#34D399"/>
+                                                            <Setter Property="BorderBrush" Value="#10B981"/>
                                                             <Setter Property="BorderThickness" Value="3"/>
                                                         </DataTrigger>
                                                     </Style.Triggers>
@@ -208,41 +214,41 @@
                                             </Border.Style>
 
                                             <Grid>
-                                                <!-- Preview Image -->
+                                                <!-- プレビュー画像 -->
                                                 <Image Source="{Binding PreviewImage}"
                                                        Stretch="{Binding PreviewStretch}"
                                                        Visibility="{Binding HasPreviewImage, Converter={StaticResource BoolToVis}}"/>
 
-                                                <!-- Subtle dark overlay for readability -->
-                                                <Border Background="#44000000"/>
+                                                <!-- 文字の視認性を保つための薄いオーバーレイ -->
+                                                <Border Background="#22000000"/>
 
-                                                <!-- Top-left index badge -->
+                                                <!-- 左上モニタ番号バッジ -->
                                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="8">
-                                                    <Border Background="#CC11141B" CornerRadius="5" Padding="7,2">
+                                                    <Border Background="#DD1F2937" CornerRadius="4" Padding="7,2">
                                                         <TextBlock Text="{Binding DisplayIndex, StringFormat='#{0}'}"
                                                                    FontWeight="Bold" FontSize="14" Foreground="White"/>
                                                     </Border>
-                                                    <Border Background="#CC2563EB" CornerRadius="5" Padding="6,2" Margin="5,0,0,0"
+                                                    <Border Background="#EE0067C0" CornerRadius="4" Padding="6,2" Margin="5,0,0,0"
                                                             Visibility="{Binding IsPrimary, Converter={StaticResource BoolToVis}}">
                                                         <TextBlock Text="主" FontSize="11" FontWeight="SemiBold" Foreground="White"/>
                                                     </Border>
                                                 </StackPanel>
 
-                                                <!-- Center Drop Hint when dragging -->
-                                                <Border Background="#AA064E3B"
+                                                <!-- ドラッグ中のドロップ案内 -->
+                                                <Border Background="#CC065F46"
                                                         Visibility="{Binding IsDragOver, Converter={StaticResource BoolToVis}}">
                                                     <TextBlock Text="ここにドロップして設定"
                                                                HorizontalAlignment="Center" VerticalAlignment="Center"
-                                                               FontSize="14" FontWeight="Bold" Foreground="#A7F3D0"/>
+                                                               FontSize="14" FontWeight="Bold" Foreground="#ECFDF5"/>
                                                 </Border>
 
-                                                <!-- Bottom info strip -->
-                                                <Border VerticalAlignment="Bottom" Background="#CC0F131B" Padding="8,5">
+                                                <!-- 下部モニタ情報バー -->
+                                                <Border VerticalAlignment="Bottom" Background="#DD111827" Padding="8,5">
                                                     <StackPanel>
                                                         <TextBlock Text="{Binding DisplayLabel}" FontSize="11" FontWeight="SemiBold"
-                                                                   Foreground="#F1F5F9" TextTrimming="CharacterEllipsis"/>
+                                                                   Foreground="#FFFFFF" TextTrimming="CharacterEllipsis"/>
                                                         <DockPanel Margin="0,1,0,0">
-                                                            <TextBlock Text="{Binding ResolutionLabel}" FontSize="10" Foreground="#94A3B8"/>
+                                                            <TextBlock Text="{Binding ResolutionLabel}" FontSize="10" Foreground="#D1D5DB"/>
                                                             <TextBlock Text="{Binding ModeSummary}" FontSize="10" Foreground="#93C5FD"
                                                                        HorizontalAlignment="Right" TextTrimming="CharacterEllipsis" Margin="6,0,0,0"/>
                                                         </DockPanel>
@@ -257,11 +263,13 @@
                     </Grid>
                 </Border>
 
-                <!-- Offline Saved Monitors Bar -->
+                <!-- 切断中（電源OFF）モニタの保存済みルール一覧 -->
                 <Border Grid.Row="1" Margin="0,12,0,0" Padding="12,10">
                     <Border.Style>
                         <Style TargetType="Border" BasedOn="{StaticResource SectionCard}">
                             <Setter Property="Visibility" Value="Visible"/>
+                            <Setter Property="Background" Value="#FFFBEB"/>
+                            <Setter Property="BorderBrush" Value="#FCD34D"/>
                             <Style.Triggers>
                                 <DataTrigger Binding="{Binding OfflineRules.Count}" Value="0">
                                     <Setter Property="Visibility" Value="Collapsed"/>
@@ -271,21 +279,21 @@
                     </Border.Style>
                     <StackPanel>
                         <TextBlock Text="切断中（電源OFF）の保存済みモニタ — 再接続時に自動復帰します"
-                                   FontSize="12" FontWeight="SemiBold" Foreground="#FBBF24" Margin="0,0,0,6"/>
+                                   FontSize="12" FontWeight="SemiBold" Foreground="#92400E" Margin="0,0,0,6"/>
                         <ItemsControl ItemsSource="{Binding OfflineRules}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate DataType="{x:Type vm:OfflineMonitorRuleItem}">
                                     <DockPanel Margin="0,2">
                                         <Button Content="削除"
                                                 DockPanel.Dock="Right"
-                                                Style="{StaticResource DarkButton}"
+                                                Style="{StaticResource LightButton}"
                                                 Padding="8,2" FontSize="11"
                                                 Command="{Binding DataContext.RemoveOfflineRuleCommand, RelativeSource={RelativeSource AncestorType=Window}}"
                                                 CommandParameter="{Binding MonitorDevicePath}"/>
-                                        <TextBlock VerticalAlignment="Center" FontSize="12" Foreground="#CBD5E1">
+                                        <TextBlock VerticalAlignment="Center" FontSize="12" Foreground="#374151">
                                             <Run Text="{Binding DisplayName, Mode=OneWay}" FontWeight="SemiBold"/>
-                                            <Run Text=" — " Foreground="#64748B"/>
-                                            <Run Text="{Binding Summary, Mode=OneWay}" Foreground="#93C5FD"/>
+                                            <Run Text=" — " Foreground="#9CA3AF"/>
+                                            <Run Text="{Binding Summary, Mode=OneWay}" Foreground="#0067C0"/>
                                         </TextBlock>
                                     </DockPanel>
                                 </DataTemplate>
@@ -295,51 +303,51 @@
                 </Border>
             </Grid>
 
-            <!-- Right: Settings Panel -->
+            <!-- 右側: 選択モニタの設定パネル -->
             <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
                 <StackPanel>
-                    <!-- Selected Monitor Card -->
+                    <!-- 選択中モニタ -->
                     <Border Style="{StaticResource SectionCard}" Margin="0,0,0,12">
                         <StackPanel>
-                            <TextBlock Text="選択中のモニタ" FontSize="11" Foreground="#7D8BA5"/>
-                            <TextBlock Text="{Binding SelectedCountLabel}" FontSize="15" FontWeight="Bold"
-                                       Foreground="#F8FAFC" Margin="0,3,0,10" TextWrapping="Wrap"/>
+                            <TextBlock Text="選択中のモニタ" FontSize="11" Foreground="#6B7280"/>
+                            <TextBlock Text="{Binding SelectedCountLabel}" FontSize="15" FontWeight="SemiBold"
+                                       Foreground="#111827" Margin="0,3,0,10" TextWrapping="Wrap"/>
 
                             <Button Content="選択中以外をすべて単色黒 (#000000) にする"
                                     Command="{Binding SetOthersBlackCommand}"
-                                    Style="{StaticResource DarkButton}"
-                                    Margin="0,0,0,6"
+                                    Style="{StaticResource LightButton}"
+                                    Margin="0,0,0,2"
                                     ToolTip="例: #3だけ壁紙にして #1/#2 をすべて単色黒にしたいときに便利です"/>
                         </StackPanel>
                     </Border>
 
-                    <!-- Image Mode Card -->
+                    <!-- 壁紙画像設定 -->
                     <Border Style="{StaticResource SectionCard}" Margin="0,0,0,12" IsEnabled="{Binding HasSelection}">
                         <StackPanel>
-                            <TextBlock Text="壁紙画像を設定" FontSize="13" FontWeight="SemiBold" Foreground="#E2E8F0" Margin="0,0,0,8"/>
+                            <TextBlock Text="壁紙画像を設定" FontSize="13" FontWeight="SemiBold" Foreground="#111827" Margin="0,0,0,8"/>
                             <Button Content="画像ファイルを選択..." Click="BrowseImageButton_Click" Style="{StaticResource PrimaryButton}"/>
 
                             <TextBlock Text="{Binding SelectedTile.ImagePath, TargetNullValue='（未選択 — キャンバスへD&amp;Dも可能）'}"
-                                       FontSize="11" Foreground="#94A3B8" Margin="0,8,0,10"
+                                       FontSize="11" Foreground="#6B7280" Margin="0,8,0,10"
                                        TextTrimming="CharacterEllipsis" ToolTip="{Binding SelectedTile.ImagePath}"/>
 
-                            <TextBlock Text="表示フィット方式（モニタ別）" FontSize="11" Foreground="#94A3B8" Margin="0,0,0,4"/>
+                            <TextBlock Text="表示フィット方式（モニタ別）" FontSize="11" Foreground="#4B5563" Margin="0,0,0,4"/>
                             <ComboBox ItemsSource="{Binding FitModes}"
                                       SelectedItem="{Binding SelectedFitMode}"
-                                      Background="#11141B" Foreground="#11141B" Padding="8,5"/>
+                                      Padding="8,5"/>
                         </StackPanel>
                     </Border>
 
-                    <!-- Solid Color Card -->
+                    <!-- 単色背景設定 -->
                     <Border Style="{StaticResource SectionCard}" Margin="0,0,0,12" IsEnabled="{Binding HasSelection}">
                         <StackPanel>
-                            <TextBlock Text="単色背景を設定" FontSize="13" FontWeight="SemiBold" Foreground="#E2E8F0" Margin="0,0,0,8"/>
+                            <TextBlock Text="単色背景を設定" FontSize="13" FontWeight="SemiBold" Foreground="#111827" Margin="0,0,0,8"/>
 
                             <UniformGrid Columns="2" Margin="0,0,0,8">
                                 <Button Content="単色 黒 (#000000)" Command="{Binding SetSolidBlackCommand}"
-                                        Style="{StaticResource DarkButton}" Margin="0,0,4,0"/>
+                                        Style="{StaticResource LightButton}" Margin="0,0,4,0"/>
                                 <Button Content="ダークグレー" Command="{Binding SetSolidDarkGrayCommand}"
-                                        Style="{StaticResource DarkButton}" Margin="4,0,0,0"/>
+                                        Style="{StaticResource LightButton}" Margin="4,0,0,0"/>
                             </UniformGrid>
 
                             <Grid Margin="0,0,0,8">
@@ -349,38 +357,38 @@
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
                                 <TextBox Grid.Column="0" Text="{Binding HexColorInput, UpdateSourceTrigger=PropertyChanged}"
-                                         Background="#0F131B" Foreground="#F1F5F9" BorderBrush="#343D52"
+                                         Background="#FFFFFF" Foreground="#1A1A1A" BorderBrush="#CCCCCC"
                                          Padding="8,5" VerticalContentAlignment="Center"/>
                                 <Button Grid.Column="1" Content="色選択" Click="PickColorButton_Click"
-                                        Style="{StaticResource DarkButton}" Margin="6,0,0,0" Padding="10,5"/>
+                                        Style="{StaticResource LightButton}" Margin="6,0,0,0" Padding="10,5"/>
                                 <Button Grid.Column="2" Content="設定" Command="{Binding ApplyHexColorCommand}"
-                                        Style="{StaticResource DarkButton}" Margin="6,0,0,0" Padding="10,5"/>
+                                        Style="{StaticResource LightButton}" Margin="6,0,0,0" Padding="10,5"/>
                             </Grid>
 
                             <Button Content="このモニタは変更しない（管理対象外）"
                                     Command="{Binding SetUnchangedCommand}"
-                                    Style="{StaticResource DarkButton}" FontSize="11"/>
+                                    Style="{StaticResource LightButton}" FontSize="11"/>
                         </StackPanel>
                     </Border>
 
-                    <!-- System & Integration Card -->
+                    <!-- 常駐・右クリック連携 -->
                     <Border Style="{StaticResource SectionCard}">
                         <StackPanel>
-                            <TextBlock Text="常駐・右クリック連携" FontSize="13" FontWeight="SemiBold" Foreground="#E2E8F0" Margin="0,0,0,8"/>
+                            <TextBlock Text="常駐・右クリック連携" FontSize="13" FontWeight="SemiBold" Foreground="#111827" Margin="0,0,0,8"/>
 
                             <CheckBox Content="Windows 起動時にトレイ常駐で開始"
                                       IsChecked="{Binding StartWithWindows}"
-                                      Style="{StaticResource DarkCheckBox}" Margin="0,0,0,8"/>
+                                      Style="{StaticResource StandardCheckBox}" Margin="0,0,0,8"/>
 
                             <CheckBox Content="エクスプローラーの画像右クリックに追加"
                                       IsChecked="{Binding ExplorerContextMenuEnabled}"
-                                      Style="{StaticResource DarkCheckBox}" Margin="0,0,0,10"/>
+                                      Style="{StaticResource StandardCheckBox}" Margin="0,0,0,10"/>
 
-                            <Border Background="#111622" BorderBrush="#243047" BorderThickness="1" CornerRadius="6" Padding="10,8">
+                            <Border Background="#F0F7FF" BorderBrush="#BFDBFE" BorderThickness="1" CornerRadius="6" Padding="10,8">
                                 <StackPanel>
-                                    <TextBlock Text="{Binding LocalApiStatusText}" FontSize="11" FontWeight="SemiBold" Foreground="#60A5FA"/>
+                                    <TextBlock Text="{Binding LocalApiStatusText}" FontSize="11" FontWeight="SemiBold" Foreground="#005A9E"/>
                                     <TextBlock Text="Chrome / Edge 拡張機能（browser-extension）を読み込むと、Web画像の右クリックから直接指定モニタに設定できます。"
-                                               FontSize="10" Foreground="#8B9BB7" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                               FontSize="10" Foreground="#4B5563" TextWrapping="Wrap" Margin="0,4,0,0"/>
                                 </StackPanel>
                             </Border>
                         </StackPanel>
@@ -389,13 +397,13 @@
             </ScrollViewer>
         </Grid>
 
-        <!-- Bottom Action Bar -->
-        <Border Grid.Row="2" Background="#161A23" BorderBrush="#252C3D" BorderThickness="0,1,0,0" Padding="18,12">
+        <!-- 下部アクションバー -->
+        <Border Grid.Row="2" Background="#FFFFFF" BorderBrush="#DCDCDC" BorderThickness="0,1,0,0" Padding="18,12">
             <DockPanel LastChildFill="True">
                 <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
                     <Button Content="キャンセル / 元に戻す"
                             Command="{Binding CancelRevertCommand}"
-                            Style="{StaticResource DangerOutlineButton}"
+                            Style="{StaticResource CancelButton}"
                             Margin="0,0,10,0"
                             ToolTip="編集内容とデスクトップ壁紙を直前の確定状態に戻します"/>
                     <Button Content="適用して保存"
@@ -405,13 +413,13 @@
                 </StackPanel>
 
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <Border Background="#451A03" BorderBrush="#D97706" BorderThickness="1" CornerRadius="4"
+                    <Border Background="#FEF3C7" BorderBrush="#F59E0B" BorderThickness="1" CornerRadius="4"
                             Padding="7,2" Margin="0,0,10,0"
                             Visibility="{Binding HasUnsavedChanges, Converter={StaticResource BoolToVis}}">
-                        <TextBlock Text="未保存の変更あり" FontSize="11" FontWeight="SemiBold" Foreground="#FCD34D"/>
+                        <TextBlock Text="未保存の変更あり" FontSize="11" FontWeight="SemiBold" Foreground="#92400E"/>
                     </Border>
                     <TextBlock Text="{Binding StatusMessage}" VerticalAlignment="Center"
-                               FontSize="12" Foreground="#CBD5E1" TextTrimming="CharacterEllipsis"/>
+                               FontSize="12" Foreground="#374151" TextTrimming="CharacterEllipsis"/>
                 </StackPanel>
             </DockPanel>
         </Border>
