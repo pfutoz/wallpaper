@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="clr-namespace:MultiMonitorWallpaper.ViewModels"
         Title="MultiMonitor Wallpaper — マルチモニタ壁紙マネージャー"
+        Icon="pack://application:,,,/Assets/app.ico"
         Width="1120" Height="720"
         MinWidth="900" MinHeight="600"
         WindowStartupLocation="CenterScreen"

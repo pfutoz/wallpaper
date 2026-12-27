@@ -160,27 +160,20 @@ public partial class App : System.Windows.Application
 
     private static Icon CreateAppIcon()
     {
-        using var bmp = new Bitmap(32, 32);
-        using (var g = Graphics.FromImage(bmp))
+        try
         {
-            g.Clear(Color.Transparent);
-            using var bgBrush = new SolidBrush(Color.FromArgb(24, 30, 44));
-            using var accentBrush = new SolidBrush(Color.FromArgb(79, 140, 255));
-            using var borderPen = new Pen(Color.FromArgb(147, 197, 253), 2);
-
-            // マルチモニタ壁紙を表現する2画面シルエットを描画
-            g.FillRectangle(bgBrush, 2, 6, 13, 16);
-            g.DrawRectangle(borderPen, 2, 6, 13, 16);
-
-            g.FillRectangle(accentBrush, 17, 6, 13, 16);
-            g.DrawRectangle(borderPen, 17, 6, 13, 16);
-
-            // モニタスタンド
-            g.FillRectangle(Brushes.LightSlateGray, 6, 23, 5, 2);
-            g.FillRectangle(Brushes.LightSlateGray, 21, 23, 5, 2);
+            var resourceInfo = GetResourceStream(new Uri("pack://application:,,,/Assets/app.ico", UriKind.Absolute));
+            if (resourceInfo?.Stream is not null)
+            {
+                using var stream = resourceInfo.Stream;
+                return new Icon(stream);
+            }
+        }
+        catch
+        {
+            // フォールバックとして既定アイコンを使用
         }
 
-        IntPtr hIcon = bmp.GetHicon();
-        return Icon.FromHandle(hIcon);
+        return SystemIcons.Application;
     }
 }
