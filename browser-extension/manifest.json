@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "MultiMonitor Wallpaper 右クリック設定",
+  "version": "1.0.0",
+  "description": "Web画面上の画像を右クリックして、指定したマルチモニタの壁紙に即座に設定します。",
+  "permissions": [
+    "contextMenus",
+    "notifications",
+    "alarms"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:48765/*",
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
